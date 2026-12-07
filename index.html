@@ -6,11 +6,6 @@
 <title>Tiger Hair Saloon | Barber shop, Gulshan Colony, Lahore</title>
 <meta name="description" content="Tiger Hair Saloon, Gulshan Colony, Lahore. Hair cut, beard shave aur facial. WhatsApp par booking karein.">
 <meta name="theme-color" content="#15120e">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Tiger Saloon">
 <meta property="og:title" content="Tiger Hair Saloon | Barber shop, Lahore">
 <meta property="og:description" content="Gulshan Colony, Lahore mein khula hai. Booking ke liye WhatsApp karein.">
 <meta property="og:type" content="website">
@@ -124,9 +119,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
         <div class="cta">
           <a class="btn btn-gold" href="#booking">Booking karein</a>
           <a class="btn btn-line" href="https://wa.me/923035955252?text=Assalam%20o%20Alaikum%2C%20qeemat%20ke%20bare%20mein%20batayein">WhatsApp par poochein</a>
-          <button class="btn btn-gold" id="inst" type="button" hidden>App install karein</button>
         </div>
-        <p class="note" id="ios" hidden style="margin-top:14px">iPhone par install: Share dabayein, phir Add to Home Screen.</p>
       </div>
       <div class="pole" aria-hidden="true"></div>
     </div>
@@ -230,16 +223,7 @@ $("bk").addEventListener("submit", e => {
   show("WhatsApp khul gaya. Wahan Send dabana zaroori hai, tab hi booking hum tak pohanchti hai.", true);
 });
 
-// App install (PWA)
-const ib = $("inst"), standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-let dip;
-if (!standalone) {
-  addEventListener("beforeinstallprompt", e => { e.preventDefault(); dip = e; ib.hidden = false; });
-  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) $("ios").hidden = false;
-}
-ib.addEventListener("click", async () => { if (!dip) return; dip.prompt(); await dip.userChoice; dip = null; ib.hidden = true; });
-addEventListener("appinstalled", () => { ib.hidden = true; });
-if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
 </body>
-</html>
+      </html>
+  
